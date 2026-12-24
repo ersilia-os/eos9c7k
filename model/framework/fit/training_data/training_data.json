@@ -1,0 +1,35 @@
+{
+  "eos_id": "eos9c7k",
+  "slug": "medchem17-similarity",
+  "task": "Sampling",
+  "subtask": "Similarity search",
+  "status": "pointers_only",
+  "caveat": "The search library exists only on the University of Bern server. We found no published copy of it, and the DrugBank and UNPD releases behind it are not stated. The model does not work if the server is offline.",
+  "licence_note": "No licence is stated for the merged library. Its structures come from ChEMBL (CC-BY-SA-3.0, https://chembl.gitbook.io/chembl-interface-documentation/about), DrugBank (CC-BY-NC-4.0, https://go.drugbank.com/releases/latest) and UNPD (no terms found).",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "chembl17-drugbank17-unpd17",
+      "status": "pointer",
+      "dataset_role": "search-library",
+      "dataset": "ChEMBL17_DrugBank17_UNPD17 (Reymond group, University of Bern): molecules with up to 17 heavy atoms from ChEMBL 22, DrugBank (release not stated) and the Universal Natural Products Database, UNPD (release not stated)",
+      "n_compounds": 128000,
+      "reason_code": "remote_service",
+      "reason": "Nothing was trained. The model sends each molecule to the search service of the Reymond group, and no copy of the library is in the model. We found no file of the merged library to download.",
+      "dataset_url": "https://gdb-chembl-simsearch.gdb.tools/",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "https://github.com/ersilia-os/eos9c7k/blob/main/model/framework/code/main.py (db = 'ChEMBL17_DrugBank17_UNPD17', fp = 'ECfp4', nnc = 100, host gdb-chembl-simsearch.gdb.tools); https://gdb-chembl-simsearch.gdb.tools/faq (content, ChEMBL22, 17 heavy atoms, about 128 thousand compounds); a test search on 2026-12-24 returned CHEMBL, DB and UNPD identifiers in one ranked list; the library is not on https://gdb.unibe.ch/downloads/ or in https://zenodo.org/records/5172018; model/checkpoints has only a README",
+      "confidence": "high",
+      "note": "One index, searched as a whole, so it is one entry. n_compounds is the rounded figure of the service FAQ. The number 17 in the name is the heavy atom limit, not a release. A structure present in several sources appears once per source, so the 100 results can repeat a molecule. The search is approximate (Annoy). This is not GDBChEMBL, the other library of the same service."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and provenance.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
